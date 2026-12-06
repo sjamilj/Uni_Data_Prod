@@ -9,6 +9,10 @@ UNDERGRADUATE_COURSE_CATALOGUE_URL=https://www.lsbu.ac.uk/study/course-finder?f.
 POSTGRADUATE_COURSE_CATALOGUE_HTML=../course_listing/postgraduate.html
 POSTGRADUATE_COURSE_CATALOGUE_URL=https://www.lsbu.ac.uk/study/course-finder?f.Method+of+Study%7CcoursesMode=full-time&profile=_default&query=%21nullsearch&collection=lsbu%7Esp-courses-meta&sort=title&f.Level%7CcourseLevel=postgraduate
 
+# Full-time Foundation listing has 1 course (Nursing Associate FdSc); it also appears in the UG listing.
+FOUNDATION_COURSE_CATALOGUE_HTML=../course_listing/foundation.html
+FOUNDATION_COURSE_CATALOGUE_URL=https://www.lsbu.ac.uk/study/course-finder?f.Method+of+Study%7CcoursesMode=full-time&profile=_default&query=%21nullsearch&collection=lsbu%7Esp-courses-meta&sort=title&f.Level%7CcourseLevel=foundation
+
 # --- DEGREE_SCOPED_PAGINATED (not used for ALL_COURSE) ---
 # UNDERGRADUATE_COURSE_LISTING_PAGE_1=
 
