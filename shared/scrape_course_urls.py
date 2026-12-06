@@ -83,7 +83,6 @@ from browser_device_profile import (
     maybe_auto_click_cloudflare,
     wait_for_cloudflare_clear,
 )
-from course_markdown_cleanup import CourseMarkdownCleaner
 from course_type_filter import CourseTypeFilter
 from study_level import (
     EXECUTE_LEVEL_ORDER,
@@ -1126,12 +1125,6 @@ class BrowserSession:
             self.wait_for_listing(self.page)
         else:
             self.page.wait_for_timeout(800)
-            if self.code_dir is not None:
-                module = CourseMarkdownCleaner.load_uni_course_cleanup_module(self.code_dir)
-                if module is not None:
-                    prepare = getattr(module, "prepare_course_page_for_download", None)
-                    if callable(prepare):
-                        prepare(self.page)
         html = self.page.content()
         if not html or len(html) < 200:
             raise RuntimeError("Empty or tiny HTML response")
