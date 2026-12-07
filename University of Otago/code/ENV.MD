@@ -1,100 +1,69 @@
-UNIVERSITY_NAME={University Name - SHORT}
-
-STRATEGY=DEGREE_SCOPED_PAGINATED
-
-# --- DEGREE_SCOPED_PAGINATED: listing page URLs (one pair per programme) ---
-UNDERGRADUATE_COURSE_LISTING_PAGE_1=
-UNDERGRADUATE_COURSE_LISTING_PAGE_2=
-
-POSTGRADUATE_COURSE_LISTING_PAGE_1=
-POSTGRADUATE_COURSE_LISTING_PAGE_2=
-
-POSTGRADUATE_RESEARCH_COURSE_LISTING_PAGE_1=
-POSTGRADUATE_RESEARCH_COURSE_LISTING_PAGE_2=
-
-FOUNDATION_COURSE_LISTING_PAGE_1=
-FOUNDATION_COURSE_LISTING_PAGE_2=
-
-# Legacy single-programme keys (optional fallback):
-# LISTING_PROGRAMME=undergraduate
-# COURSE_LISTING_PAGE_1=
-# COURSE_LISTING_PAGE_2=
-
-# --- ALL_COURSE: saved catalogue HTML (use course_listing/ short names or full paths) ---
-# STRATEGY=ALL_COURSE
-# COURSE_CATALOGUE_URL=
-# COURSE_CATALOGUE_HTML=../course_listing/all_course.html
-# UNDERGRADUATE_COURSE_CATALOGUE_HTML=
-# POSTGRADUATE_COURSE_CATALOGUE_HTML=
-# POSTGRADUATE_RESEARCH_COURSE_CATALOGUE_HTML=
-# FOUNDATION_COURSE_CATALOGUE_HTML=
-
-UNIVERSITY_BASE_URL=https://www.example.ac.uk
-
-# Optional — only scan matching anchors (blank = all <a href>)
-#COURSE_LINK_SELECTOR=
-
-# Course URL path regex (one per line). Example:
-# COURSE_PATH_PATTERNS="
-# ^/courses/[a-z0-9\-]+$
-# "
-
-# --- Study-level URL split (fallback when a catalogue is not degree-scoped) ---
+UNIVERSITY_NAME=University of Otago
+STRATEGY=ALL_COURSE
+COURSE_CATALOGUE_URL=https://www.otago.ac.nz/study/qualifications
+COURSE_CATALOGUE_HTML=../course_listing/all_course.html
+UNIVERSITY_BASE_URL=https://www.otago.ac.nz
+# Operator-curated course list: Otago_courses.csv (university root). output/course_urls.csv
+# and the per-level CSVs are generated from it, not from a listing scrape.
+COURSE_PATH_PATTERNS="
+^/study/qualifications/[^/?#]+(?:/[^/?#]+)?/?$
+"
 UNDERGRADUATE_URL_PATTERNS="
-(?:^|[-_/])(?:bsc|ba|beng|llb|mbchb|moptom|mpharm)(?:[-_/]|$)
+bachelor-of
+health-sciences-first-year
 "
-
 POSTGRADUATE_URL_PATTERNS="
-(?:^|[-_/])(?:msc|mba|llm|pgdip|pgcert|ma)(?:[-_/]|$)
+master-of
+postgraduate
+graduate-diploma
+graduate-certificate
 "
-
 POSTGRADUATE_RESEARCH_URL_PATTERNS="
-courses-phd
-(?:^|[-_/])(?:phd|mres|engd|psychd)(?:[-_/]|$)
+doctor-of
+higher-doctorate
 "
-
 FOUNDATION_URL_PATTERNS="
 foundation
 "
-
 EXCLUDED_COURSE_PATHS="
 "
-
 EXCLUDED_PATH_PREFIXES="
 "
-
-# --- Course page cleaning (tune using course_detail/ samples) ---
-COURSE_PAGE_TITLE_SELECTOR=
-
-# generic (default) | utopian (ARU) | plugin | auto
+# --- Download via your own browser over CDP (start it with --remote-debugging-port=9222) ---
+COURSE_DOWNLOAD_USE_DEVICE_PROFILE=false
+COURSE_DOWNLOAD_CDP_URL=http://127.0.0.1:9222
+COURSE_DOWNLOAD_CLOUDFLARE_WARMUP=false
+COURSE_DOWNLOAD_CLOUDFLARE_AUTO_CLICK=false
+COURSE_DOWNLOAD_HEADLESS=false
+COURSE_PAGE_TITLE_SELECTOR=h1
 COURSE_CLEAN_ENGINE=generic
-
+# .otago-key-facts is built by preprocess_course_html_uni() in course_markdown_cleanup.py
+# from the qualification info bar (duration, international fee, start dates).
 COURSE_CLEAN_BLOCKS="
-Course overview ::
-Entry requirements ::
-Fees and funding ::
+Course overview :: .qualification-info-bar__overview
+Key facts :: .otago-key-facts
+Entry requirements :: #entry-requirements
+Admission requirements :: .otago-admission
+Key dates :: #key-dates
+Fees and scholarships :: #fees-and-scholarships
 "
-
 COURSE_CLEAN_STRIP_WITHIN="
 script
 noscript
+nav
+footer
+button
+svg
 "
-
 COURSE_CLEAN_EXPAND_TABS=true
-
-# --- Course markdown cleanup (shared/course_markdown_cleanup.py) ---
-# level :: heading
 COURSE_MARKDOWN_REMOVE_SECTIONS="
-4 :: With placement
-4 :: With foundation year
-3 :: UK students
+4 :: Domestic students
+3 :: Domestic application dates
+4 :: Student loans and allowances
 "
-
-# --- uni_req source URLs (JSON saves without browser URL metadata) ---
-# html_stem :: canonical page URL (matches uni_req/*.html filename stem)
 UNI_REQ_SOURCE_URLS="
-bangladesh-entry ::
-english-requirements ::
-scholarships ::
+bangladesh-entry :: https://www.otago.ac.nz/international/future-students/entrance-requirements/international-entrance-requirements
+english-requirements :: https://www.otago.ac.nz/international/future-students/entrance-requirements/language-requirements
+scholarships :: https://www.otago.ac.nz/international/future-students/fees-scholarships/international-scholarships
 deposit ::
 "
