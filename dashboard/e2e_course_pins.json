@@ -147,6 +147,13 @@
       "course_url": "https://www.uwl.ac.uk/course/undergraduate/beng-civil-and-environmental-engineering",
       "source": "undergraduate_course_urls.csv",
       "precalc_at": "2026-09-28"
+    },
+    "London South Bank University": {
+      "slug": "lsbu",
+      "study_level": "undergraduate",
+      "course_url": "https://www.lsbu.ac.uk/study/course-finder/Beng-Meng-hons-Mechanical-Engineering",
+      "source": "undergraduate_course_urls.csv",
+      "precalc_at": "2026-12-06"
     }
   }
 }
