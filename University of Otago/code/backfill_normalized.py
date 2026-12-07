@@ -19,6 +19,8 @@ Deterministic and offline: never calls an LLM or downloads pages.
 - Rebuilds scholarshipAmount/Type/MetaData from clean/uni/scholarships.md for
   the scholarship the LLM chose.
 
+Also applies the same corrections (except degreeName) to each output.json.
+
 Run from the repository root after academic normalization:
     python shared/normalize_admission_data.py "University of Otago"
     python "University of Otago/code/backfill_normalized.py"
@@ -153,6 +155,77 @@ def _fix_english(record: dict, level: str, slug: str, markdown: str) -> list[str
     return changed
 
 
+_MD_LINK_RE = re.compile(r"\[([^\]]+)\]\([^)]+\)")
+
+
+def _entry_lines(text: str) -> list[str]:
+    """Markdown/plain entry text -> clean description lines (links reduced to their text)."""
+    lines: list[str] = []
+    for raw in text.splitlines():
+        line = _MD_LINK_RE.sub(r"\1", raw).strip().lstrip("-*").strip()
+        if line and not line.startswith("#") and line not in lines:
+            lines.append(line)
+    return lines
+
+
+def _course_entry_text(path: Path, markdown: str) -> list[str]:
+    """Course-page entry criteria: Stage 1 entryRequirements, else the page's admission block."""
+    stage1 = path.parent / "stage1_parsed.json"
+    if stage1.is_file():
+        try:
+            data = json.loads(stage1.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            data = {}
+        if isinstance(data, dict):
+            lines = _entry_lines(str(data.get("entryRequirements") or ""))
+            if lines:
+                return lines
+    match = re.search(r"(?ms)^## Admission requirements\s*\n(.*?)(?=^## |\Z)", markdown)
+    return _entry_lines(match.group(1)) if match else []
+
+
+def _bangladesh_lines(level: str) -> list[str]:
+    level_name = LEVEL_NAMES.get(level, "")
+    for block in (_uni_json("bangladesh-entry") or {}).get("studyLevels", []):
+        if block.get("studyLevel") == level_name:
+            return [line for program in block.get("programs", []) for line in program.get("description", [])]
+    return []
+
+
+def _fix_entry(record: dict, level: str, path: Path, markdown: str) -> list[str]:
+    """Put the course's own entry criteria into the "Entry Requirements" block.
+
+    Undergraduate keeps the Bangladesh HSC line first (that is the applicant's
+    academic requirement) and adds the course text after it. Postgraduate and
+    research use the course text in place of the generic uni-level line.
+    """
+    course = _course_entry_text(path, markdown)
+    if not course:
+        return []
+    base = _bangladesh_lines(level) if level in ("foundation", "undergraduate") else []
+    description = base + [line for line in course if line not in base]
+
+    blocks = record.get("AcademicRequirementsMetaData") or []
+    if isinstance(blocks, dict):
+        blocks = [blocks]
+    entry = {"subtitle": "Entry Requirements", "description": description}
+    new_blocks: list = []
+    placed = False
+    for block in blocks:
+        if isinstance(block, dict) and block.get("subtitle") == "Entry Requirements":
+            if not placed:
+                new_blocks.append(entry)
+                placed = True
+            continue
+        new_blocks.append(block)
+    if not placed:
+        new_blocks.insert(0, entry)
+    if new_blocks != blocks:
+        record["AcademicRequirementsMetaData"] = new_blocks
+        return ["AcademicRequirementsMetaData(entry)"]
+    return []
+
+
 def _fix_scholarship(record: dict, level: str) -> list[str]:
     """Rebuild amount/metadata from scholarships.md for the LLM-chosen scholarship."""
     name = str(record.get("scholarshipName") or "").strip()
@@ -267,7 +340,7 @@ def _apply(path: Path) -> list[str]:
     degree = _degree_abbreviation(str(record.get("courseName") or ""))
     if not degree:
         degree = _csv_abbreviations().get(slug_from_path(path), "")
-    if degree:
+    if degree and path.name == "normalized.json":
         found["degreeName"] = degree
 
     changed: list[str] = []
@@ -285,6 +358,7 @@ def _apply(path: Path) -> list[str]:
     if parts and parts[0] == "pre_setup_course_extracted":
         parts = parts[1:]
     level, slug = (parts[0], parts[1]) if len(parts) >= 2 else ("", "")
+    changed += _fix_entry(record, level, path, markdown)
     changed += _fix_english(record, level, slug, markdown)
     changed += _fix_scholarship(record, level)
 
@@ -296,7 +370,9 @@ def _apply(path: Path) -> list[str]:
 def main() -> int:
     if not EXTRACTED_DIR.is_dir():
         raise SystemExit(f"No extracted directory found: {EXTRACTED_DIR}")
-    paths = sorted(EXTRACTED_DIR.rglob("normalized.json"))
+    # normalized.json feeds the export; output.json (raw LLM merge) gets the same
+    # corrections so reviewers see consistent English/scholarship/deposit values.
+    paths = sorted(EXTRACTED_DIR.rglob("normalized.json")) + sorted(EXTRACTED_DIR.rglob("output.json"))
     updated = 0
     for path in paths:
         changed = _apply(path)

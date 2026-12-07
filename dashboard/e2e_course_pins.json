@@ -21,6 +21,13 @@
       "course_url": "https://www.waikato.ac.nz/study/qualifications/bachelor-of-applied-computing",
       "source": "undergraduate_course_urls.csv",
       "precalc_at": "2026-11-10"
+    },
+    "University of Otago": {
+      "slug": "uo",
+      "study_level": "undergraduate",
+      "course_url": "https://www.otago.ac.nz/courses/qualifications/bachelor-of-arts-and-commerce",
+      "source": "undergraduate_course_urls.csv",
+      "precalc_at": "2026-12-07"
     }
   }
 }
