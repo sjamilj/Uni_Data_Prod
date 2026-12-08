@@ -56,7 +56,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the full commit + tag workflow.
 | unit-01 | uoa | The University of Auckland | not_started | | | uoa |
 | unit-02 | uo | University of Otago | not_started | | | uo |
 | unit-03 | mu | Massey University | not_started | | | mu |
-| unit-04 | vuw | Victoria University of Wellington | not_started | | | vuw |
+| unit-04 | vuw | Victoria University of Wellington | in_progress | | 0d81f15 | vuw |
 | unit-05 | uc | University of Canterbury | not_started | | | uc |
 | unit-06 | wu | University of Waikato | not_started | | | wu |
 | unit-07 | lu | Lincoln University | not_started | | | lu |

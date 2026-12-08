@@ -3,9 +3,9 @@
 Needs Python 3 only (no extra packages).
 
 ## Check out this codebase (VUW + shared + dashboard)
-Run from the repo root:
+Selecting VUW in the dashboard does this automatically (commit pinned in UNIVERSITIES_REGISTRY.md). By hand, from the repo root:
 ```powershell
-.\scripts\checkout-uni.cmd -Pick vuw -Commit b5b0824 -WithShared
+.\scripts\checkout-uni.cmd -Pick vuw -Commit b5b0824 -IncludeShared
 ```
 If your current branch has the old checkout-uni script (it does not restore dashboard/), also run:
 ```powershell
