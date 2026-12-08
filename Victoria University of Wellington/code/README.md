@@ -5,11 +5,11 @@ Needs Python 3 only (no extra packages).
 ## Check out this codebase (VUW + shared + dashboard)
 Run from the repo root:
 ```powershell
-.\scripts\checkout-uni.cmd -Pick vuw -Commit 86dc3bc -WithShared
+.\scripts\checkout-uni.cmd -Pick vuw -Commit b5b0824 -WithShared
 ```
 If your current branch has the old checkout-uni script (it does not restore dashboard/), also run:
 ```powershell
-git restore --source 86dc3bc -- dashboard
+git restore --source b5b0824 -- dashboard
 ```
 
 ## Run from the dashboard (no LLM)
