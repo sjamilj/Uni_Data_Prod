@@ -53,14 +53,14 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the full commit + tag workflow.
 
 | unit | slug | folder | status | tag | commit | sheet |
 |---|---|---|---|---|---|---|
-| unit-01 | uoa | The University of Auckland | not_started | | | uoa |
-| unit-02 | uo | University of Otago | not_started | | | uo |
-| unit-03 | mu | Massey University | not_started | | | mu |
-| unit-04 | vuw | Victoria University of Wellington | in_progress | | 0d81f15 | vuw |
+| unit-01 | uoa | University of Auckland | complete | | 280a439 | uoa |
+| unit-02 | uo | University of Otago | complete | | e0eeda0 | uo |
+| unit-03 | mu | Massey University | complete | | 480149b | mu |
+| unit-04 | vuw | Victoria University of Wellington | in_progress | | dfc6a36 | vuw |
 | unit-05 | uc | University of Canterbury | not_started | | | uc |
-| unit-06 | wu | University of Waikato | not_started | | | wu |
+| unit-06 | wu | University of Waikato | complete | | cb303bb | wu |
 | unit-07 | lu | Lincoln University | not_started | | | lu |
-| unit-08 | aut | Auckland University of Technology | not_started | | | aut |
+| unit-08 | aut | Auckland University of Technology | complete | | 4139cdd | aut |
 
 Add a row when you scaffold a university from `_university_template/`. Preserve the fixed unit mapping shown above; do not renumber existing universities when adding more entries.
 
