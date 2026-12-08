@@ -45,7 +45,7 @@ function Invoke-SparseCheckout {
     )
     Set-Location $Root
     git sparse-checkout init --cone
-    $sparsePaths = @("shared", $UniversityName, "docs", "UNIVERSITIES_REGISTRY.md", "CONTRIBUTING.md")
+    $sparsePaths = @("shared", "dashboard", $UniversityName, "docs", "UNIVERSITIES_REGISTRY.md", "CONTRIBUTING.md")
     git sparse-checkout set @sparsePaths
     git switch --detach $Ref
     Write-Host "Detached at $Ref"
@@ -74,6 +74,7 @@ Then re-run checkout-uni (without -Sparse).
         $paths = @($UniversityName)
         if ($WithShared) {
             $paths += "shared"
+            $paths += "dashboard"
         }
 
         git restore --source $Ref -- @paths
@@ -148,13 +149,13 @@ if ($DryRun) {
             Write-Host "  cd $repoRoot"
         }
         Write-Host "  git sparse-checkout init --cone"
-        Write-Host "  git sparse-checkout set shared $university docs UNIVERSITIES_REGISTRY.md CONTRIBUTING.md"
+        Write-Host "  git sparse-checkout set shared dashboard $university docs UNIVERSITIES_REGISTRY.md CONTRIBUTING.md"
         Write-Host "  git switch --detach $resolvedRef"
     } else {
         Write-Host "  cd $repoRoot"
         Write-Host "  git restore --source $resolvedRef -- $university"
         if ($IncludeShared) {
-            Write-Host "  git restore --source $resolvedRef -- shared"
+            Write-Host "  git restore --source $resolvedRef -- shared dashboard"
         }
         Write-Host "  (stay on current branch; other universities unchanged)"
     }

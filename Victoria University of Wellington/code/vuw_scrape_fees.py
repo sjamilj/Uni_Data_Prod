@@ -9,7 +9,10 @@ from datetime import datetime
 import requests
 from bs4 import BeautifulSoup
 
-D = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if len(sys.argv) > 2 and sys.argv[1] == "--code-dir":  # dashboard: uni folder = parent of code/
+    D = os.path.dirname(os.path.abspath(sys.argv[2].rstrip("/\\")))
+else:
+    D = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INP = os.path.join(D, "Victoria_University_of_Wellington_courses.csv")
 SPROG = os.path.join(D, "_vuw_subjects_v2.json")
 QPROG = os.path.join(D, "_vuw_quals.json")

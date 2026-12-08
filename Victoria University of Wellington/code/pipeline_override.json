@@ -1,0 +1,5 @@
+{
+  "scrape_urls": ["code/vuw_scrape_fees.py"],
+  "execute": ["code/vuw_execute.py"],
+  "no_llm": true
+}

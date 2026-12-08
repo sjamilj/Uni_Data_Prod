@@ -8,6 +8,8 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
+from app.core.uni_override import is_no_llm, override_script
+
 from PySide6.QtCore import Qt, QTimer, QUrl
 from PySide6.QtGui import QBrush, QColor, QDesktopServices
 from PySide6.QtWidgets import (
@@ -611,10 +613,12 @@ class MainWindow(QMainWindow):
                 "Run Presetup download_and_clean first, then review HTML and markdown before Presetup LLM.",
             )
             return
-        if phase_id == "execute" and not row.get("can_execute"):
+        uni_code_dir = Path(row["path"]) / "code"
+        overridden = override_script(uni_code_dir, phase_id) is not None
+        if phase_id == "execute" and not overridden and not row.get("can_execute"):
             QMessageBox.warning(self, "Missing input", "Scrape URLs first.")
             return
-        if phase_id in LLM_PHASES:
+        if phase_id in LLM_PHASES and not (overridden and is_no_llm(uni_code_dir)):
             host = str(self.config.get("ollama_host") or "http://localhost:11434")
             if not _ollama_ok(host):
                 QMessageBox.critical(
@@ -766,6 +770,10 @@ class MainWindow(QMainWindow):
         code_dir = str(self.repo_root / university / "code")
         script = PHASES[phase_id]
         python = sys.executable or "python"
+        custom = override_script(Path(code_dir), phase_id)
+        if custom is not None:
+            # University's own script (pipeline_override.json); resume/fresh args are not passed.
+            return [python, "-u", str(custom), "--code-dir", code_dir]
         if phase_id in PHASES:
             return [python, "-u", str(self.repo_root / script), "--code-dir", code_dir, *extra]
         raise ValueError(f"Unknown phase: {phase_id}")
