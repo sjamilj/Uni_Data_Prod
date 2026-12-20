@@ -5,7 +5,7 @@ University-wide rules (entry GPA, English, scholarships) are the blocks at the t
 """
 import csv, json, os, re, sys, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from lu_parse import study_level as level  # noqa: E402
+from lu_parse import study_level as level, keep  # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'shared'))
 from export_dev_courses import DEV_COURSE_CSV_COLUMNS as H  # noqa: E402  same columns as the shared export
 
@@ -133,7 +133,7 @@ def programme(title, subjects):
 rows, review = [], []
 for x in csv.DictReader(open(SRC, encoding="utf-8-sig", newline="")):
     title = x["title"].strip()
-    if not title or "study abroad" in (x["qualificationType"] or "").lower() or "exchange" in title.lower():
+    if not title or not keep(x["qualificationType"]):
         continue
     lv = level(x["qualificationType"], title)
     q, sub = split_title(title)

@@ -79,3 +79,13 @@ def study_level(qtype, title):
     if q.startswith("bachelor") or (not q and (title or "").lower().startswith("bachelor")):
         return "undergraduate"
     return "postgraduate"
+
+
+# Qualification types kept (the operator's Programme Search filter). The site ignores ?term6= on load,
+# so the listing returns everything and we filter here.
+KEEP_TYPES = {"bachelors", "graduate diplomas", "honours", "phd", "postgraduate diplomas", "research master's",
+              "taught and research master's", "taught master's"}
+
+
+def keep(qtype):
+    return (qtype or "").strip().lower().replace("\u2019", "'") in KEEP_TYPES

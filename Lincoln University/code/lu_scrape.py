@@ -17,7 +17,7 @@ CODE = Path(__file__).resolve().parent
 sys.path.insert(0, str(CODE))
 sys.path.insert(0, str(CODE.parents[1]))
 sys.path.insert(0, str(CODE.parents[1] / "shared"))  # shared modules import each other by bare name
-from lu_parse import parse_listing, parse_programme, listing_total, study_level  # noqa: E402
+from lu_parse import parse_listing, parse_programme, listing_total, study_level, keep  # noqa: E402
 import json  # noqa: E402
 
 ap = argparse.ArgumentParser()
@@ -91,6 +91,7 @@ def write_shared_inputs(listing):
     """Inputs for shared/run_course_pipeline.py (download is skipped: pages are already saved)."""
     from shared.scrape_course_urls import ArtifactStore, PROGRESS_FILE
     from shared.study_level import UrlLevelMap, write_level_csvs
+    listing = [r for r in listing if keep(r["qualificationType"])]
     urls = sorted({r["url"] for r in listing})
     levels = UrlLevelMap()
     saved = []
