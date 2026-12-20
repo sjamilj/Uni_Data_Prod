@@ -1,0 +1,26 @@
+match,pattern,programmeName
+title,accounting,Accounting and Finance
+title,finance|fintech,Accounting and Finance
+title,marketing,Marketing
+title,supply chain|global business|entrepreneurship|business|management in agribusiness|agribusiness,Business and Management
+title,economics,Economics
+title,tourism|hotel,"Hospitality, Event Management and Tourism"
+title,sport|recreation|parks,Sports Science
+title,landscape architecture,Architecture
+title,planning|property|valuation,Construction and the Built Environment
+title,computing|artificial intelligence|data science|software,Computer Science
+title,food|wine|viticulture|oenology|brewing,Nutrition and Food Science
+title,conservation|ecology|bioprotection|pest,Life Sciences
+title,environment|sustainability|natural resources|water,Geography And Environmental Sciences
+title,agricultur|horticultur|farm|precision agriculture,Agriculture
+subject,"Agriculture, Horticulture and Viticulture",Agriculture
+subject,Business,Business and Management
+subject,Environment,Geography And Environmental Sciences
+subject,"Food, Wine & Beer",Nutrition and Food Science
+subject,Landscape Architecture,Architecture
+subject,Property and Valuation,Construction and the Built Environment
+subject,Sciences,Life Sciences
+subject,Sport and Recreation,Sports Science
+subject,Technology,Computer Science
+subject,Tourism,"Hospitality, Event Management and Tourism"
+subject,English Language,Languages and Linguistics

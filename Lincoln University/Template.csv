@@ -1,8 +1,8 @@
-Course Type,DegreeScopedPaginated.csv,,,,,,,,
-Uni Name,,,,,,,,,
-Uni Link,,,,,,,,,
+Course Type,Paginated.csv,,,,,,,,
+Uni Name,Lincoln University,,,,,,,,
+Uni Link,https://www.lincoln.ac.nz,,,,,,,,
 Programme,ALL Course Listing URL,Paginated Course Listing URL - Page 1,Paginated Course Listing URL - Page 2,Course Detail Page URL,Bangladesh Entry Requirements URL,English Language Requirements URL,Scholarship Information URL,Deposit Information URL,Comments
-All,,,,,,,,,
+All,,https://www.lincoln.ac.nz/study/study-programmes/programme-search/?term6=90%2C94%2C95%2C96%2C98%2C99%2C101%2C102,,https://www.lincoln.ac.nz/study/study-programmes/programme-search/master-of-environmental-policy-and-management/,,,,,Pager is JS-only; lu_scrape.py clicks Next over CDP
 Foundation,,,,,,,,,
 Undergraduate,,,,,,,,,
 Postgraduate,,,,,,,,,

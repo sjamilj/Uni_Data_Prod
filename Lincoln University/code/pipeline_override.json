@@ -1,0 +1,5 @@
+{
+  "scrape_urls": ["code/lu_scrape.py"],
+  "execute": ["code/lu_execute.py"],
+  "no_llm": true
+}

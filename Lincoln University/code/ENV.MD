@@ -1,6 +1,8 @@
-UNIVERSITY_NAME={University Name - SHORT}
+UNIVERSITY_NAME=Lincoln University
 
 STRATEGY=DEGREE_SCOPED_PAGINATED
+# Not used by lu_scrape.py (it clicks through the Programme Search pager itself).
+COURSE_LISTING_PAGE_1=https://www.lincoln.ac.nz/study/study-programmes/programme-search/?term6=90%2C94%2C95%2C96%2C98%2C99%2C101%2C102
 
 # --- DEGREE_SCOPED_PAGINATED: listing page URLs (one pair per programme) ---
 UNDERGRADUATE_COURSE_LISTING_PAGE_1=
@@ -29,7 +31,11 @@ FOUNDATION_COURSE_LISTING_PAGE_2=
 # POSTGRADUATE_RESEARCH_COURSE_CATALOGUE_HTML=
 # FOUNDATION_COURSE_CATALOGUE_HTML=
 
-UNIVERSITY_BASE_URL=https://www.example.ac.uk
+UNIVERSITY_BASE_URL=https://www.lincoln.ac.nz
+
+# Cloudflare: only lu_scrape.py attaches (not COURSE_DOWNLOAD_CDP_URL, so shared download stays headless and reuses saved pages)
+# lu_scrape.py attaches to your own browser (start it with --remote-debugging-port=9222)
+LU_CDP_URL=http://127.0.0.1:9222
 
 # Optional — only scan matching anchors (blank = all <a href>)
 #COURSE_LINK_SELECTOR=
