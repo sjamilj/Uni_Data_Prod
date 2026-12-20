@@ -37,4 +37,4 @@ Same as Lincoln: `"no_llm": true` stops the dashboard blocking on Ollama; `uc_ex
 - Entry: UG = HSC, GPA 3.0/4.0. PG = CGPA 2.70–3.00/4.00, minGpa 2.7.
 - English: UG IELTS 6.0/5.5, PTE 50/42, TOEFL 4.0/3.0 (new 1–6 scale; old 80/19 in the notes).
   PG IELTS 6.5/6.0, PTE 58/50, TOEFL 4.5/3.5 (old 90/19 in the notes).
-- Scholarships: none supplied yet (blank).
+- Scholarships: undergraduate rows = Eamon Molloy Memorial Scholarship NZ$10,000 (Ah Nua Scholarship NZ$5,000 also described in scholarshipMetaData). Postgraduate/research: none supplied (blank).

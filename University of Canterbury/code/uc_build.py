@@ -33,6 +33,21 @@ PG_ENG = dict(lines=["IELTS Academic: average score of 6.5, with a minimum of 6.
                      "TOEFL iBT (tests from 21 January 2026): Overall 4.5, Listening 3.5, Reading 3.5, Writing 4.0, Speaking 3.5",
                      "TOEFL iBT (tests before 21 January 2026): total minimum score of 90, minimum score of 19 in reading, writing, listening and speaking"],
               io="6.5", is_="6.0", to="4.5", ts="3.5", po="58", ps="50")
+# Undergraduate scholarships open to citizens of Bangladesh (operator-supplied, Dec 2026).
+# The row carries the larger award; both are described in scholarshipMetaData.
+UG_SCH = ("Eamon Molloy Memorial Scholarship", "10000", [
+    {"subtitle": "Eamon Molloy Memorial Scholarship", "description": [
+        "Value: NZ$10,000 towards tuition fees and compulsory charges.",
+        "Supports full-time undergraduate Asian students; open to citizens of Bangladesh (not NZ citizens or residence-class visa holders).",
+        "Level of study: undergraduate, 2nd, 3rd or 4th year only, full-time, any discipline.",
+        "Tenure: one year. Up to two awarded annually.",
+        "Closing date: 11:59 pm (NZT) 31 March (applications open about 8 weeks before)."]},
+    {"subtitle": "Ah Nua Scholarship", "description": [
+        "Value: NZ$5,000.",
+        "Supports undergraduate Asian and Pacific/Pasifika students experiencing financial and/or personal hardship; open to full-fee-paying international students who are citizens of Bangladesh.",
+        "Level of study: full-time, third or fourth year of an undergraduate degree.",
+        "Tenure: one year. One awarded annually.",
+        "Applications open 1 Sep 2026; deadline 31 Oct 2026 11:59 PM (NZT)."]}])
 INTAKE_YEAR = "27"   # next intake year shown on intakeInfo (Feb-27, Jul-27 ...)
 
 ABBR = {"bachelor of arts": "BA", "bachelor of commerce": "BCom", "bachelor of science": "BSc", "bachelor of laws": "LLB",
@@ -146,7 +161,9 @@ for x in csv.DictReader(open(SRC, encoding="utf-8-sig", newline="")):
                      courseDuration=m or "", tuitionFee=fee, currency="NZD", initialDeposit=fee,
                      feesMetaData=json.dumps(fmeta, ensure_ascii=False) if fmeta else "",
                      ieltsMinOverall=eng["io"], ieltsMinSection=eng["is_"], toeflMinOverall=eng["to"], toeflMinSection=eng["ts"],
-                     pteMinOverall=eng["po"], pteMinSection=eng["ps"], degreeName=d, courseUrlExternal=x["url"], studyLevel=lv))
+                     pteMinOverall=eng["po"], pteMinSection=eng["ps"], degreeName=d,
+                     **(dict(scholarshipName=UG_SCH[0], scholarshipAmount=UG_SCH[1], scholarshipType="AMOUNT",
+                             scholarshipMetaData=json.dumps(UG_SCH[2], ensure_ascii=False)) if lv == "undergraduate" else {}), courseUrlExternal=x["url"], studyLevel=lv))
     issues = []
     if d not in ALLOWED: issues.append(f"degreeName {d} not in standard list")
     if not pn: issues.append("no programmeName")
