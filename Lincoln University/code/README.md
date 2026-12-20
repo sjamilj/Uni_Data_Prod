@@ -6,12 +6,10 @@ Needs Python 3, `beautifulsoup4`, `lxml`, `playwright` (already used by `shared/
 lincoln.ac.nz is behind Cloudflare (plain requests get 403), and the Programme Search pager is JavaScript-only.
 `lu_scrape.py` attaches to **your own** Chrome/Edge over CDP (`shared/browser_device_profile.py`) and clicks through.
 
-1. Close Brave, then start it with remote debugging (cmd):
-   ```cmd
-   taskkill /F /IM brave.exe
-   "C:\Program Files\BraveSoftware\Brave-Browser\Application\brave.exe" --remote-debugging-port=9222 --user-data-dir="%LOCALAPPDATA%\BraveSoftware\Brave-CDP"
+1. Close Chrome, then start it with remote debugging:
+   ```powershell
+   & "C:\Program Files\Google\Chrome\Application\chrome.exe" --remote-debugging-port=9222
    ```
-   (Chrome/Edge work the same way with their own exe path.)
 2. Open https://www.lincoln.ac.nz/ in that window and complete any verification yourself.
 3. Run Scrape (dashboard step 1), or: `python lu_scrape.py`
 4. Run Execute (dashboard step 6), or: `python lu_execute.py [--llm auto|on|off] [--limit N]`

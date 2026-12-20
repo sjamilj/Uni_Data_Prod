@@ -16,6 +16,7 @@ from pathlib import Path
 CODE = Path(__file__).resolve().parent
 sys.path.insert(0, str(CODE))
 sys.path.insert(0, str(CODE.parents[1]))
+sys.path.insert(0, str(CODE.parents[1] / "shared"))  # shared modules import each other by bare name
 from lu_parse import parse_listing, parse_programme, listing_total, study_level  # noqa: E402
 import json  # noqa: E402
 
