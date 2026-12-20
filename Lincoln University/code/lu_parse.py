@@ -74,7 +74,8 @@ def parse_programme(html):
 def study_level(qtype, title):
     """Shared study level from the listing qualification type."""
     q = (qtype or "").lower()
-    if "phd" in q or "research" in q or "honours" in q or (title or "").lower().startswith("doctor"):
+    # Taught and Research Master's count as postgraduate (taught entry, B average, merit scholarship list).
+    if q in ("phd", "honours") or q.startswith("research master") or (title or "").lower().startswith("doctor"):
         return "postgraduate_research"
     if q.startswith("bachelor") or (not q and (title or "").lower().startswith("bachelor")):
         return "undergraduate"

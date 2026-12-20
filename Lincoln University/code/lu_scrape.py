@@ -23,6 +23,7 @@ import json  # noqa: E402
 ap = argparse.ArgumentParser()
 ap.add_argument("--code-dir", default=str(CODE))
 ap.add_argument("--offline", action="store_true")
+ap.add_argument("--from-listing", action="store_true", help="rebuild outputs from Lincoln_University_listing.csv + saved pages (no browser)")
 ap.add_argument("--cdp-url", default="")
 args = ap.parse_args()
 UNI = Path(args.code_dir).resolve().parent
@@ -116,7 +117,9 @@ def write_shared_inputs(listing):
 
 def main():
     listing = []
-    if args.offline:
+    if args.from_listing:
+        listing = list(csv.DictReader(open(LISTCSV, encoding="utf-8-sig", newline="")))
+    elif args.offline:
         listing = parse_listing((UNI / "course_listing" / "Programme Search __ Lincoln University.html")
                                 .read_text(encoding="utf-8"))
     else:
