@@ -1,0 +1,32 @@
+pattern,programmeName
+doctor of philosophy,Other
+accounting|financ,Accounting and Finance
+marketing,Marketing
+business|commerce|management|project management|product innovation,Business and Management
+economics,Economics
+law|criminal justice,Law
+artificial intelligence|computer science|data science|software|information systems|human interface|geospatial,Computer Science
+aerospace,Aerospace Engineering
+chemical and process,Chemical Engineering
+civil|urban resilience|transport planning,Civil Engineering
+fire engineering|engineering|renewable energy,Engineering
+architectural,Architecture
+mathematical,Mathematics
+forestry|water science|antarctic|environmental science|disaster|sustainab,Geography And Environmental Sciences
+biotechnology,Biotechnology
+nursing,Nursing
+audiology|speech and language|clinical exercise|health|public health,Health Sciences
+psycholog,Psychology
+counselling|social work|youth and community,Social Sciences
+sport,Sports Science
+education|teaching|literacy|early childhood|hōaka|inclusive,Education
+music,Music
+fine arts|illustration,Fine Art
+product design,Product Design
+digital screen|virtual production|screen production,Film Production
+communication|writing,Media and Journalism
+linguistics|translation|languages,Languages and Linguistics
+international relations|policy and governance|european union,International Relations
+māori|indigenous,Social Sciences
+\bscience\b,Life Sciences
+\barts\b,Social Sciences

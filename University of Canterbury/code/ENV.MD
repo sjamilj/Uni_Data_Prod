@@ -1,4 +1,4 @@
-UNIVERSITY_NAME={University Name - SHORT}
+UNIVERSITY_NAME=University of Canterbury
 
 STRATEGY=DEGREE_SCOPED_PAGINATED
 
@@ -29,7 +29,10 @@ FOUNDATION_COURSE_LISTING_PAGE_2=
 # POSTGRADUATE_RESEARCH_COURSE_CATALOGUE_HTML=
 # FOUNDATION_COURSE_CATALOGUE_HTML=
 
-UNIVERSITY_BASE_URL=https://www.example.ac.uk
+UNIVERSITY_BASE_URL=https://www.canterbury.ac.nz
+
+# uc_scrape.py reads the qualifications sitemap (the listing page is built by JavaScript):
+# https://www.canterbury.ac.nz/content/uoc-main-site/language-master/en.sitemap.study-academic-study-qualifications-sitemap.xml
 
 # Optional — only scan matching anchors (blank = all <a href>)
 #COURSE_LINK_SELECTOR=

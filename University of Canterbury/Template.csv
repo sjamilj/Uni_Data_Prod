@@ -1,8 +1,8 @@
-Course Type,DegreeScopedPaginated.csv,,,,,,,,
-Uni Name,,,,,,,,,
-Uni Link,,,,,,,,,
+Course Type,ALL_COURSE.csv,,,,,,,,
+Uni Name,University of Canterbury,,,,,,,,
+Uni Link,https://www.canterbury.ac.nz,,,,,,,,
 Programme,ALL Course Listing URL,Paginated Course Listing URL - Page 1,Paginated Course Listing URL - Page 2,Course Detail Page URL,Bangladesh Entry Requirements URL,English Language Requirements URL,Scholarship Information URL,Deposit Information URL,Comments
-All,,,,,,,,,
+All,https://www.canterbury.ac.nz/content/uoc-main-site/language-master/en.sitemap.study-academic-study-qualifications-sitemap.xml,,,https://www.canterbury.ac.nz/study/academic-study/qualifications/master-of-applied-data-science,,,,,Listing page is JS-built; uc_scrape.py reads the qualifications sitemap
 Foundation,,,,,,,,,
 Undergraduate,,,,,,,,,
 Postgraduate,,,,,,,,,
