@@ -59,7 +59,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the full commit + tag workflow.
 | unit-04 | vuw | Victoria University of Wellington | in_progress | | dfc6a36 | vuw |
 | unit-05 | uc | University of Canterbury | not_started | | | uc |
 | unit-06 | wu | University of Waikato | complete | | cb303bb | wu |
-| unit-07 | lu | Lincoln University | in_progress | | aab96b2 | lu |
+| unit-07 | lu | Lincoln University | in_progress | | c12665a | lu |
 | unit-08 | aut | Auckland University of Technology | complete | | 4139cdd | aut |
 
 Add a row when you scaffold a university from `_university_template/`. Preserve the fixed unit mapping shown above; do not renumber existing universities when adding more entries.
