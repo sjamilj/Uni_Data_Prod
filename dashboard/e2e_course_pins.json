@@ -154,6 +154,13 @@
       "course_url": "https://www.lsbu.ac.uk/study/course-finder/Beng-Meng-hons-Mechanical-Engineering",
       "source": "undergraduate_course_urls.csv",
       "precalc_at": "2026-12-06"
+    },
+    "Middlesex University": {
+      "slug": "mdx",
+      "study_level": "undergraduate",
+      "course_url": "https://www.mdx.ac.uk/courses/undergraduate/3d-animation-for-games-and-film-ba-honours",
+      "source": "undergraduate_course_urls.csv",
+      "precalc_at": "2026-12-26"
     }
   }
 }
