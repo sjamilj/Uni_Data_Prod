@@ -84,6 +84,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the full commit + tag workflow.
 | unit-31 | beds | University of Bedfordshire | complete | uni/beds/v1.0.0 | 0af7047 |
 | unit-32 | uea | University of East Anglia | complete | uni/uea/v1.0.0 | b1d17ba |
 | unit-33 | herts | University of Hertfordshire | complete | uni/herts/v1.0.0 | 6b012aa |
+| unit-34 | bangor | Bangor University | not_started | | |
+| unit-35 | mdx | Middlesex University | not_started | | |
 
 ### Study-level releases (aru, aston)
 
@@ -101,7 +103,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the full commit + tag workflow.
 |--------------|-----|--------|
 | foundation + undergraduate + postgraduate | `uni/aston/foundation-undergraduate-postgraduate/v1.0.0` | `a5fc693` |
 
-**Status:** `complete` means `output/dev_courses_*.csv` exists (or, for **bucks**, postgraduate-only export — BD scope accepts PG only). **aru** and **aston** are `complete` via study-level tags above, not a single `uni/{slug}/v*` row. `in_progress` means the university folder has `code/` but the full pipeline export is not done. `not_started` is unused while every listed uni has `code/ENV.MD`.
+**Status:** `complete` means `output/dev_courses_*.csv` exists (or, for **bucks**, postgraduate-only export — BD scope accepts PG only). **aru** and **aston** are `complete` via study-level tags above, not a single `uni/{slug}/v*` row. `in_progress` means the university folder has `code/` but the full pipeline export is not done. `not_started` means the unit is registered but the university folder (`code/ENV.MD`) does not exist yet.
 
 Fill **tag** / **commit** when you run [`scripts/tag-uni.ps1`](scripts/tag-uni.ps1) after a verified commit. For study-level work, use level-specific tags (`uni/aru/foundation/v1.0.0`) instead of `unit-NN` until the full university is done. Do not mix two universities in one commit.
 
