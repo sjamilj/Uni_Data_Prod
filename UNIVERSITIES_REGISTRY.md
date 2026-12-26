@@ -85,7 +85,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the full commit + tag workflow.
 | unit-32 | uea | University of East Anglia | complete | uni/uea/v1.0.0 | b1d17ba |
 | unit-33 | herts | University of Hertfordshire | complete | uni/herts/v1.0.0 | 6b012aa |
 | unit-34 | bangor | Bangor University | not_started | | |
-| unit-35 | mdx | Middlesex University | complete | uni/mdx/v1.0.0 | |
+| unit-35 | mdx | Middlesex University | complete | uni/mdx/v1.0.0 | 605bf32 |
 
 ### Study-level releases (aru, aston)
 
